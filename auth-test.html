@@ -1,0 +1,375 @@
+<!-- 
+    PAGE D'AUTHENTIFICATION - PAGE DE TEST
+    Ce fichier démontre comment tester le système d'authentification
+    Ouvrez auth.html dans votre navigateur pour débuter
+-->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test d'Authentification - GéréStages</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-section {
+            margin-bottom: 3rem;
+        }
+
+        .test-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .demo-account {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .demo-account p {
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .demo-account strong {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .requirements {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .requirements h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .requirements ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .requirements li {
+            color: #78350f;
+            margin: 0.3rem 0;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .success-box h4 {
+            color: #065f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-box p {
+            color: #047857;
+            margin: 0.3rem 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .btn-test {
+            padding: 1rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-test.secondary {
+            background: var(--secondary);
+        }
+
+        .btn-test.danger {
+            background: var(--danger);
+        }
+
+        nav {
+            display: none;
+        }
+
+        footer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔐 Test du Système d'Authentification GéréStages</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Bienvenue dans le guide de test du système d'authentification. Utilisez cette page pour tester toutes les fonctionnalités.
+        </p>
+
+        <!-- Section 1: Compte de Démonstration -->
+        <div class="test-section">
+            <h3>📱 Compte de Démonstration</h3>
+            <p>Utilisez ce compte pour tester la connexion:</p>
+            <div class="demo-account">
+                <p><strong>Prénom:</strong> Demo</p>
+                <p><strong>Nom:</strong> Dupont</p>
+                <p><strong>Email:</strong> demo@example.com</p>
+                <p><strong>Mot de passe:</strong> Demo@123</p>
+                <p><strong>Nom d'utilisateur (auto-généré):</strong> demo_dupont</p>
+            </div>
+            <p style="color: var(--text-secondary); font-style: italic;">
+                Ce compte est préchargé dans le système. Vous pouvez l'utiliser immédiatement après l'ouverture du site.
+            </p>
+        </div>
+
+        <!-- Section 2: Démarrage Rapide -->
+        <div class="test-section">
+            <h3>🚀 Démarrage Rapide</h3>
+            <p>Pour commencer à tester:</p>
+            <ol>
+                <li>Cliquez sur "Aller à la page d'authentification" ci-dessous</li>
+                <li>Testez la connexion avec le compte démo</li>
+                <li>Créez un nouveau compte pour tester l'inscription</li>
+                <li>Testez la déconnexion</li>
+            </ol>
+            <div class="button-group">
+                <a href="auth.html" class="btn-test">🔑 Aller à la page d'authentification</a>
+                <a href="index.html" class="btn-test secondary">🏠 Accueil du site</a>
+            </div>
+        </div>
+
+        <!-- Section 3: Cas de Test -->
+        <div class="test-section">
+            <h3>✅ Cas de Test</h3>
+
+            <h4>Test 1: Connexion avec le compte démo</h4>
+            <div class="requirements">
+                <h4>Préalable:</h4>
+                <ul>
+                    <li>Accédez à auth.html</li>
+                    <li>Assurez-vous que vous êtes en mode "Connexion"</li>
+                </ul>
+            </div>
+            <p>Actions:</p>
+            <ol>
+                <li>Entrez: <code>demo@example.com</code></li>
+                <li>Entrez: <code>Demo@123</code></li>
+                <li>Cliquez sur "Se Connecter"</li>
+            </ol>
+            <div class="success-box">
+                <h4>Résultat attendu:</h4>
+                <p>✓ Message de succès</p>
+                <p>✓ Redirection vers index.html après 1.5 secondes</p>
+                <p>✓ Le nom d'utilisateur apparaît dans la barre de navigation</p>
+                <p>✓ Un bouton "Déconnexion" est affiché</p>
+            </div>
+
+            <h4>Test 2: Inscription avec un nouveau compte</h4>
+            <div class="requirements">
+                <h4>Préalable:</h4>
+                <ul>
+                    <li>Accédez à auth.html</li>
+                    <li>Cliquez sur "Inscription"</li>
+                </ul>
+            </div>
+            <p>Actions:</p>
+            <ol>
+                <li>Entrez un prénom (ex: <code>Jean</code>)</li>
+                <li>Entrez un nom (ex: <code>Dupont</code>)</li>
+                <li>Entrez une adresse email (ex: <code>jean.dupont@example.com</code>)</li>
+                <li>Entrez un mot de passe fort (ex: <code>SecurePass@123</code>)</li>
+                <li>Confirmez le mot de passe</li>
+                <li>Acceptez les conditions d'utilisation</li>
+                <li>Cliquez sur "Créer mon compte"</li>
+            </ol>
+            <div class="success-box">
+                <h4>Résultat attendu:</h4>
+                <p>✓ Message de succès: "Compte créé avec succès!"</p>
+                <p>✓ Nom d'utilisateur générés automatiquement: jean_dupont</p>
+                <p>✓ Connexion automatique</p>
+                <p>✓ Redirection vers index.html</p>
+                <p>✓ Le nom et prénom apparaissent dans la barre de navigation (Jean Dupont)</p>
+            </div>
+
+            <h4>Test 3: Validation des formulaires</h4>
+            <p>Testez les messages d'erreur:</p>
+            <ul>
+                <li><strong>Prénom invalide:</strong> Entrez des chiffres ou caractères spéciaux</li>
+                <li><strong>Nom invalide:</strong> Entrez des chiffres ou caractères spéciaux</li>
+                <li><strong>Email invalide:</strong> Entrez un texte sans "@"</li>
+                <li><strong>Mot de passe faible:</strong> Entrez un mot sans majuscule ou chiffre</li>
+                <li><strong>Mots de passe non correspondants:</strong> Entrez des mots différents</li>
+                <li><strong>Email déjà utilisé:</strong> Essayez de vous inscrire avec demo@example.com</li>
+            </ul>
+
+            <h4>Test 4: Déconnexion</h4>
+            <p>Actions:</p>
+            <ol>
+                <li>Connectez-vous avec n'importe quel compte</li>
+                <li>Allez à index.html (ou n'importe quelle page)</li>
+                <li>Cliquez sur le bouton "Déconnexion"</li>
+            </ol>
+            <div class="success-box">
+                <h4>Résultat attendu:</h4>
+                <p>✓ Redirection vers auth.html</p>
+                <p>✓ L'utilisateur est déconnecté</p>
+                <p>✓ La barre de navigation affiche "Se Connecter"</p>
+            </div>
+        </div>
+
+        <!-- Section 4: Données Techniques -->
+        <div class="test-section">
+            <h3>💻 Données Techniques</h3>
+
+            <h4>localStorage - Utilisateurs</h4>
+            <p>Les utilisateurs sont stockés dans localStorage sous la clé: <code>gerestages_users</code></p>
+            <p>Pour voir les utilisateurs enregistrés, ouvrez la console (F12) et exécutez:</p>
+            <div class="code-block">
+// Voir tous les utilisateurs:
+JSON.parse(localStorage.getItem('gerestages_users'))
+
+// Voir l'utilisateur connecté:
+JSON.parse(localStorage.getItem('gerestages_current_user'))
+
+// Vider les données (attention!)
+localStorage.removeItem('gerestages_users')
+localStorage.removeItem('gerestages_current_user')
+            </div>
+
+            <h4>Vérifier la Connexion Utilisateur</h4>
+            <div class="code-block">
+// Dans la console:
+const user = JSON.parse(localStorage.getItem('gerestages_current_user'))
+console.log(user)
+
+// Devrait afficher quelque chose comme:
+// {id: 1, username: "demo_user", email: "demo@example.com"}
+            </div>
+        </div>
+
+        <!-- Section 5: Dépannage -->
+        <div class="test-section">
+            <h3>🔧 Dépannage</h3>
+
+            <h4>Le bouton de connexion ne fonctionne pas?</h4>
+            <ul>
+                <li>Assurez-vous que auth.js est chargé (F12 → Console)</li>
+                <li>Vérifiez que vous avez entré un email valide</li>
+                <li>Vérifiez le mot de passe est correct</li>
+            </ul>
+
+            <h4>Je ne peux pas créer de compte?</h4>
+            <ul>
+                <li>Le nom d'utilisateur doit contenir 3-20 caractères</li>
+                <li>Le mot de passe doit contenir au minimum 8 caractères avec majuscules, minuscules et chiffres</li>
+                <li>Vous devez accepter les conditions d'utilisation</li>
+                <li>L'email ne doit pas déjà exister</li>
+            </ul>
+
+            <h4>Je ne vois pas mon profil utilisateur?</h4>
+            <ul>
+                <li>Assurez-vous que updateUserProfile() est appelé au chargement de la page</li>
+                <li>Vérifiez la console pour les erreurs JavaScript</li>
+                <li>Videz le cache du navigateur</li>
+            </ul>
+
+            <h4>Réinitialiser tous les données?</h4>
+            <p>Pour réinitialiser tous les utilisateurs et recommencer, exécutez dans la console:</p>
+            <div class="code-block">
+localStorage.removeItem('gerestages_users')
+localStorage.removeItem('gerestages_current_user')
+location.reload()
+            </div>
+        </div>
+
+        <!-- Section 6: Fichiers -->
+        <div class="test-section">
+            <h3>📁 Fichiers Créés/Modifiés</h3>
+            <p><strong>Nouveaux fichiers:</strong></p>
+            <ul>
+                <li><code>auth.html</code> - Page d'authentification</li>
+                <li><code>auth.css</code> - Styles d'authentification</li>
+                <li><code>auth.js</code> - Logique d'authentification</li>
+                <li><code>AUTHENTICATION_README.md</code> - Documentation complète</li>
+            </ul>
+            <p><strong>Fichiers modifiés:</strong></p>
+            <ul>
+                <li><code>index.html</code> - Ajout du profil utilisateur</li>
+                <li><code>Stage.html</code> - Ajout du profil utilisateur</li>
+                <li><code>donnees.html</code> - Ajout du profil utilisateur</li>
+                <li><code>style.css</code> - Styles du profil utilisateur</li>
+            </ul>
+        </div>
+
+        <!-- Section 7: Fonctionnalités Futures -->
+        <div class="test-section">
+            <h3>🎯 Améliorations Futures</h3>
+            <p>Voici les fonctionnalités qui pourraient être ajoutées:</p>
+            <ul>
+                <li>✨ Authentification Google réelle (OAuth 2.0)</li>
+                <li>✨ Authentification GitHub</li>
+                <li>✨ Récupération de mot de passe par email</li>
+                <li>✨ Vérification d'email lors de l'inscription</li>
+                <li>✨ Profil utilisateur modifiable</li>
+                <li>✨ Authentification à deux facteurs (2FA)</li>
+                <li>✨ Backend sécurisé (Node.js, Django, Laravel, etc.)</li>
+                <li>✨ Base de données persistante (MongoDB, PostgreSQL, etc.)</li>
+            </ul>
+        </div>
+
+        <!-- Bouttons d'action finaux -->
+        <div class="button-group" style="margin-top: 3rem; justify-content: center;">
+            <a href="auth.html" class="btn-test">🔑 Page d'Authentification</a>
+            <a href="AUTHENTICATION_README.md" class="btn-test secondary">📖 Documentation</a>
+            <a href="index.html" class="btn-test danger">🏠 Retour à l'Accueil</a>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

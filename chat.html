@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat des Stages - GéréStages</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h2>📋 GéréStages</h2>
+                <p class="subtitle-brand">Gestion Intelligente</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="Stage.html">Gestion</a></li>
+                <li><a href="donnees.html">Données</a></li>
+                <li><a href="chat.html" class="active">💬 Chat</a></li>
+                <li class="user-profile-container">
+                    <div class="user-profile" id="userProfile">
+                        <a href="auth.html">Se Connecter</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem 20px;">
+        <header style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">💬 Chat des Stages</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Communiquez avec les étudiants et professeurs</p>
+        </header>
+
+        <div class="chat-wrapper">
+            <!-- Sidebar: Liste des Stages -->
+            <aside class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h3>📚 Stages</h3>
+                </div>
+                <div class="stages-list" id="stagesList">
+                    <div class="no-stages">
+                        <p>Aucun stage disponible</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main: Conversation -->
+            <main class="chat-main">
+                <!-- Header Chat -->
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-header-empty">
+                        <p>Sélectionnez un stage pour commencer une conversation</p>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="messages-empty">
+                        <p>Aucun message pour ce stage</p>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="chat-input-wrapper" id="chatInputWrapper" style="display: none;">
+                    <div class="scroll-buttons">
+                        <button id="scrollUpBtn" class="scroll-btn" title="Remonter dans les messages">⬆️ Ancien</button>
+                        <button id="scrollDownBtn" class="scroll-btn" title="Aller aux messages récents">Récent ⬇️</button>
+                    </div>
+                    <form id="messageForm" class="message-form">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Écrivez votre message..." 
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="btn-send">
+                            <span>📤</span>
+                        </button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2026 GéréStages. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="Database.js"></script>
+    <script src="auth.js"></script>
+    <script src="chat.js"></script>
+    <script>
+        // Gestion du profil utilisateur
+        function updateUserProfile() {
+            const user = getCurrentUser();
+            const profileContainer = document.getElementById('userProfile');
+            
+            if (user) {
+                const fullName = user.firstname && user.lastname 
+                    ? `${user.firstname} ${user.lastname}`
+                    : user.username;
+                profileContainer.innerHTML = `
+                    <div class="user-menu">
+                        <span class="user-greeting">👤 ${fullName}</span>
+                        <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                    </div>
+                `;
+            } else {
+                profileContainer.innerHTML = '<a href="auth.html">Se Connecter</a>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserProfile();
+            if (!isUserLoggedIn()) {
+                window.location.href = 'auth.html';
+            }
+        });
+    </script>
+</body>
+</html>

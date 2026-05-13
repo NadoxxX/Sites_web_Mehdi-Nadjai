@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GéréStages - Gestion Intelligente de Stages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h2>📋 GéréStages</h2>
+                <p class="subtitle-brand">Gestion Intelligente</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="Stage.html">Gestion</a></li>
+                <li><a href="donnees.html">Données</a></li>
+                <li><a href="chat.html">💬 Chat</a></li>
+                <li class="user-profile-container">
+                    <div class="user-profile" id="userProfile">
+                        <a href="auth.html">Se Connecter</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bienvenue dans GéréStages</h1>
+                <p>Gérez efficacement vos stages, contacts et conventions en un seul endroit</p>
+                <a href="Stage.html" class="btn btn-primary">Commencer la gestion →</a>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-box">📋</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Fonctionnalités Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Gestion Entreprises</h3>
+                    <p>Enregistrez et gérez toutes les informations de vos entreprises cibles avec facilité</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Historique Contact</h3>
+                    <p>Suivez tous vos interactions et relances avec chaque entreprise</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Convention</h3>
+                    <p>Gérez l'envoi et la signature des conventions de stage</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Export Données</h3>
+                    <p>Exportez vos données en PDF pour une traçabilité complète</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Statistiques</h3>
+                    <p>Visualisez votre progression en temps réel</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Stockage Local</h3>
+                    <p>Vos données sont sauvegardées localement en toute sécurité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat">
+                <h3 id="stagesCount">0</h3>
+                <p>Stages Enregistrés</p>
+            </div>
+            <div class="stat">
+                <h3 id="contactsCount">0</h3>
+                <p>Contacts Effectués</p>
+            </div>
+            <div class="stat">
+                <h3 id="conventionsCount">0</h3>
+                <p>Conventions Signées</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GéréStages. Tous droits réservés.</p>
+            <p>Conception moderne et minimaliste pour une gestion efficace des stages</p>
+        </div>
+    </footer>
+
+    <script src="Database.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Gestion du profil utilisateur
+        function updateUserProfile() {
+            const user = getCurrentUser();
+            const profileContainer = document.getElementById('userProfile');
+            
+            if (user) {
+                const fullName = user.firstname && user.lastname 
+                    ? `${user.firstname} ${user.lastname}`
+                    : user.username;
+                profileContainer.innerHTML = `
+                    <div class="user-menu">
+                        <span class="user-greeting">👤 ${fullName}</span>
+                        <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                    </div>
+                `;
+            } else {
+                profileContainer.innerHTML = '<a href="auth.html">Se Connecter</a>';
+            }
+        }
+
+        // Mise à jour des statistiques à la page d'accueil
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUserProfile();
+            try {
+                Database.init();
+                const db = Database.getDB();
+                const stages = db.stages || [];
+                
+                document.getElementById('stagesCount').textContent = stages.length;
+                document.getElementById('contactsCount').textContent = stages.reduce((acc, stage) => acc + (stage.contacts?.length || 0), 0);
+                document.getElementById('conventionsCount').textContent = stages.filter(stage => stage.convention?.statut?.toLowerCase() === 'signée').length;
+            } catch (e) {
+                console.log('Base de données non disponible');
+            }
+        });
+    </script>
+</body>
+</html>

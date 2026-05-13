@@ -1,0 +1,504 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #ffffff 0%, #f7f7f7 50%, #ffffff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 30px 20px;
+    color: #0d0d0d;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.015) 2px, rgba(0, 0, 0, 0.015) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.015) 2px, rgba(0, 0, 0, 0.015) 4px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 70px;
+    color: #0d0d0d;
+    animation: slideDown 1s ease-out;
+    padding: 80px 20px 50px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 4em;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+    color: #000000;
+    animation: fadeInUp 1.2s ease-out both;
+    line-height: 1.1;
+    background: linear-gradient(180deg, #000000 0%, #333333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header .subtitle {
+    font-size: 1.05em;
+    color: #777777;
+    margin-top: 15px;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+    animation: fadeInUp 1.2s ease-out 0.2s both;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu-tabs {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    animation: slideDown 1s ease-out 0.1s both;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.tab-btn {
+    padding: 11px 28px;
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.92em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f5f5f5, #ffffff);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #1a1a1a;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tab-btn:hover::before {
+    opacity: 1;
+}
+
+.tab-btn:hover::after {
+    width: 100%;
+}
+
+.tab-btn.active {
+    background: #1a1a1a;
+    color: white;
+    border-color: #1a1a1a;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tab-btn.active::after {
+    width: 100%;
+    background: white;
+}
+
+section {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+    padding: 50px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.7s ease-out;
+    display: none;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite;
+}
+
+section::after {
+    content: '';
+    position: absolute;
+    bottom: -25%;
+    left: -8%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.015) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 12s ease-in-out infinite reverse;
+}
+
+section.active {
+    display: block;
+}
+
+section h2 {
+    color: #000000;
+    margin-bottom: 35px;
+    font-size: 1.9em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    position: relative;
+    z-index: 10;
+    letter-spacing: -0.3px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: #1a1a1a;
+    animation: slideRight 0.6s ease-out forwards;
+}
+
+form {
+    display: grid;
+    gap: 22px;
+    position: relative;
+    z-index: 10;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.15s; }
+.form-group:nth-child(3) { animation-delay: 0.2s; }
+.form-group:nth-child(4) { animation-delay: 0.25s; }
+
+.form-group label {
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    letter-spacing: 0.2px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: inherit;
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #1a1a1a;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+    transform: translateY(-2px);
+}
+
+button {
+    padding: 13px 32px;
+    background: #1a1a1a;
+    color: white;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    letter-spacing: 0.2px;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-color: #000;
+}
+
+button:hover::before {
+    opacity: 1;
+}
+
+button:active {
+    transform: translateY(-1px);;
+}
+
+button:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    50% {
+        transform: translateY(-20px) translateX(10px);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        width: 0;
+    }
+    to {
+        width: 70px;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+table thead {
+    background: #f0f0f0;
+}
+
+table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 0.9em;
+    letter-spacing: 0.3px;
+}
+
+table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* Toast */
+.toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: #ffffff;
+    padding: 16px 24px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 340px;
+    border-left: 4px solid;
+    position: relative;
+    overflow: hidden;
+}
+
+.toast.success {
+    border-left-color: #16a34a;
+}
+
+.toast.success .toast-icon {
+    color: #16a34a;
+    font-size: 1.3em;
+}
+
+.toast.error {
+    border-left-color: #dc2626;
+}
+
+.toast.error .toast-icon {
+    color: #dc2626;
+    font-size: 1.3em;
+}
+
+.toast-text {
+    color: #1a1a1a;
+    font-weight: 500;
+    flex: 1;
+}
+
+.toast-link {
+    color: #1a1a1a;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    
+    section {
+        padding: 30px;
+    }
+    
+    section h2 {
+        font-size: 1.5em;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    .toast {
+        min-width: auto;
+    }
+}

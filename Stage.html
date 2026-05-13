@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Stages - GéréStages</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stage-management.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h2>📋 GéréStages</h2>
+                <p class="subtitle-brand">Gestion Intelligente</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="Stage.html" class="active">Gestion</a></li>
+                <li><a href="donnees.html">Données</a></li>
+                <li><a href="chat.html">💬 Chat</a></li>
+                <li class="user-profile-container">
+                    <div class="user-profile" id="userProfile">
+                        <a href="auth.html">Se Connecter</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Content -->
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 2rem 20px;">
+        
+        <!-- Header -->
+        <header style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">Gestion des Stages</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Engagez et suivez vos démarches de stage</p>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-card" id="progressIndicator">
+            <h3 style="margin-bottom: 1rem; font-weight: 700;">📌 Progression du Stage en Cours</h3>
+            <div class="progress-grid">
+                <div class="progress-item" id="progressCompany">
+                    <span class="progress-label">🏢 Entreprise</span>
+                    <span class="progress-status">En attente</span>
+                </div>
+                <div class="progress-item" id="progressContact">
+                    <span class="progress-label">📞 Contact</span>
+                    <span class="progress-status">En attente</span>
+                </div>
+                <div class="progress-item" id="progressConvention">
+                    <span class="progress-label">📄 Convention</span>
+                    <span class="progress-status">En attente</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="company">🏢 Entreprise</button>
+                <button class="tab-btn" data-tab="contact">📞 Contact</button>
+                <button class="tab-btn" data-tab="convention">📄 Convention</button>
+            </div>
+
+            <!-- Tab 1: Entreprise -->
+            <div class="tab-content active" id="company-content">
+                <div class="card">
+                    <h3>Information Entreprise</h3>
+                    <form id="companyForm">
+                        <div class="form-group">
+                            <label for="companyName">Nom Entreprise</label>
+                            <input type="text" id="companyName" name="nom" placeholder="Ex: Microsoft France" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="companyAddress">Adresse</label>
+                            <input type="text" id="companyAddress" name="adresse" placeholder="Ex: 123 Rue de Paris, 75000 Paris" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="companyCoords">Coordonnées</label>
+                            <input type="text" id="companyCoords" name="coordonnees" placeholder="Ex: 01.23.45.67.89 / contact@exemple.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 Enregistrer Entreprise</button>
+                    </form>
+                </div>
+
+                <!-- Entreprises Enregistrées -->
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>🏢 Entreprises Enregistrées</h3>
+                    <div id="companiesList" style="display: grid; gap: 1.5rem;">
+                        <p style="color: var(--text-secondary); text-align: center;">Aucune entreprise enregistrée</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Contact -->
+            <div class="tab-content" id="contact-content">
+                <div class="card">
+                    <h3>Historique Contact</h3>
+                    
+                    <!-- Table of Contacts -->
+                    <div class="table-wrapper">
+                        <table id="contactTable">
+                            <thead>
+                                <tr>
+                                    <th>Date Contact</th>
+                                    <th>Mode</th>
+                                    <th>Réponse</th>
+                                    <th>Date Relance</th>
+                                    <th>Mode Relance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactTableBody">
+                                <tr style="text-align: center;">
+                                    <td colspan="6" style="padding: 2rem; color: var(--text-light);">Aucun contact enregistré</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Add Contact Form -->
+                    <form id="contactForm">
+                        <h4 style="margin-top: 2rem; margin-bottom: 1.5rem;">Ajouter un Contact</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="dateContact">Date Contact</label>
+                                <input type="date" id="dateContact" name="dateContact" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="modeContact">Mode Contact</label>
+                                <select id="modeContact" name="modeContact" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option>Email</option>
+                                    <option>Téléphone</option>
+                                    <option>LinkedIn</option>
+                                    <option>En personne</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reponse">Réponse</label>
+                                <select id="reponse" name="reponse" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option>En attente</option>
+                                    <option>Accepté</option>
+                                    <option>Refusé</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateRelance">Date Relance</label>
+                                <input type="date" id="dateRelance" name="dateRelance">
+                            </div>
+                            <div class="form-group" style="grid-column: 1">
+                                <label for="modeRelance">Mode Relance</label>
+                                <select id="modeRelance" name="modeRelance">
+                                    <option value="">-- Sélectionner --</option>
+                                    <option>Email</option>
+                                    <option>Téléphone</option>
+                                    <option>LinkedIn</option>
+                                    <option>En personne</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">📞 Ajouter Contact</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 3: Convention -->
+            <div class="tab-content" id="convention-content">
+                <div class="card">
+                    <h3>Convention de Stage</h3>
+                    <form id="conventionForm">
+                        <div class="form-group">
+                            <label for="dateEnvoyee">Convention Initiale Envoyée</label>
+                            <input type="date" id="dateEnvoyee" name="dateEnvoyee" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateSignee">Convention Signée Reçue</label>
+                            <input type="date" id="dateSignee" name="dateSignee">
+                        </div>
+                        <div class="form-group">
+                            <label for="statut">Statut</label>
+                            <select id="statut" name="statut" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option>En attente</option>
+                                <option>Envoyée</option>
+                                <option>Signée</option>
+                                <option>Validée</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">📄 Enregistrer Convention</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons" style="margin-top: 3rem;">
+            <a href="donnees.html" class="btn btn-secondary">📊 Voir Toutes les Données</a>
+            <button id="exportBtn" class="btn btn-success">📥 Exporter en PDF</button>
+            <button id="deleteBtn" class="btn btn-danger">🗑️ Supprimer Tous les Stages</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2024 GéréStages. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="Database.js"></script>
+    <script src="auth.js"></script>
+    <script src="stage-management.js"></script>
+    <script>
+        // Gestion du profil utilisateur
+        function updateUserProfile() {
+            const user = getCurrentUser();
+            const profileContainer = document.getElementById('userProfile');
+            
+            if (user) {
+                const fullName = user.firstname && user.lastname 
+                    ? `${user.firstname} ${user.lastname}`
+                    : user.username;
+                profileContainer.innerHTML = `
+                    <div class="user-menu">
+                        <span class="user-greeting">👤 ${fullName}</span>
+                        <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                    </div>
+                `;
+            } else {
+                profileContainer.innerHTML = '<a href="auth.html">Se Connecter</a>';
+            }
+        }
+
+        // Mettre à jour le profil au chargement de la page
+        document.addEventListener('DOMContentLoaded', updateUserProfile);
+    </script>
+</body>
+</html>

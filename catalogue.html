@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - DImkit's</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🎮 DImkit's</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="equipe.html">Notre Équipe</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="catalogue">
+        <div class="container">
+            <h1>Notre Catalogue</h1>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-category="tous">Tous</button>
+                <button class="filter-btn" data-category="gpu">Cartes Graphiques</button>
+                <button class="filter-btn" data-category="motherboard">Cartes Mères</button>
+                <button class="filter-btn" data-category="keyboard">Claviers</button>
+                <button class="filter-btn" data-category="mouse">Souris</button>
+                <button class="filter-btn" data-category="cpu">Processeurs</button>
+                <button class="filter-btn" data-category="ram">Mémoire RAM</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront chargés ici -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 DImkit's. Tous droits réservés.</p>
+    </footer>
+
+    <script src="catalogue.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - GéréStages</title>
+    <link rel="stylesheet" href="auth.css">
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Logo/Header -->
+        <div class="auth-header">
+            <h1>📋 GéréStages</h1>
+            <p>Gestion Intelligente des Stages</p>
+        </div>
+
+        <!-- Auth Form Container -->
+        <div class="auth-form-container">
+            <!-- Toggle entre Inscription et Connexion -->
+            <div class="auth-toggle">
+                <button class="toggle-btn active" data-mode="login">Connexion</button>
+                <button class="toggle-btn" data-mode="signup">Inscription</button>
+            </div>
+
+            <!-- FORMULAIRE DE CONNEXION -->
+            <div class="auth-form active" id="login-form">
+                <h2>Connectez-vous</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Adresse Email</label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            placeholder="votre@email.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            placeholder="••••••••" 
+                            required
+                        >
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label class="checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="#" class="forgot-link">Mot de passe oublié?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Se Connecter</button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- Google Sign-In -->
+                <div id="googleLoginBtn" class="google-btn">
+                    <img src="https://www.gstatic.com/firebaseapp/v8_4_1_0/images/firebaseui-icon-16.png" alt="Google">
+                    <span>Continuer avec Google</span>
+                </div>
+            </div>
+
+            <!-- FORMULAIRE D'INSCRIPTION -->
+            <div class="auth-form" id="signup-form">
+                <h2>Créer un compte</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupRole">Rôle</label>
+                        <select id="signupRole" required>
+                            <option value="">-- Sélectionnez votre rôle --</option>
+                            <option value="student">👨‍🎓 Étudiant(e)</option>
+                            <option value="professor">👨‍🏫 Professeur</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="signupFirstname">Prénom</label>
+                            <input 
+                                type="text" 
+                                id="signupFirstname" 
+                                placeholder="Jean" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupLastname">Nom</label>
+                            <input 
+                                type="text" 
+                                id="signupLastname" 
+                                placeholder="Dupont" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Adresse Email</label>
+                        <input 
+                            type="email" 
+                            id="signupEmail" 
+                            placeholder="votre@email.com" 
+                            required
+                        >
+                        <small class="form-hint">Vous recevrez un email de confirmation</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Mot de passe</label>
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            placeholder="••••••••" 
+                            required
+                        >
+                        <small class="form-hint">Minimum 8 caractères, inclure majuscules, minuscules et chiffres</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPasswordConfirm">Confirmer le mot de passe</label>
+                        <input 
+                            type="password" 
+                            id="signupPasswordConfirm" 
+                            placeholder="••••••••" 
+                            required
+                        >
+                    </div>
+
+                    <div class="terms">
+                        <label class="checkbox">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span>J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Créer mon compte</button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- Google Sign-In -->
+                <div id="googleSignupBtn" class="google-btn">
+                    <img src="https://www.gstatic.com/firebaseapp/v8_4_1_0/images/firebaseui-icon-16.png" alt="Google">
+                    <span>S'inscrire avec Google</span>
+                </div>
+            </div>
+
+            <!-- Messages d'erreur/succès -->
+            <div class="alert" id="alertMessage" style="display: none;"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+            <p>© 2026 GéréStages. Tous droits réservés.</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

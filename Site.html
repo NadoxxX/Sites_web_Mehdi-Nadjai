@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGaming Pro - Équipement Informatique Gaming</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🎮 TechGaming Pro</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#equipe">Notre Équipe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue chez TechGaming Pro</h1>
+            <p>Votre partenaire pour l'équipement informatique gaming de qualité</p>
+            <button class="btn btn-primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior: 'smooth'})">Découvrir notre catalogue</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="feature">
+                <h3>🏆 Produits Premium</h3>
+                <p>Sélection des meilleures marques du marché gaming</p>
+            </div>
+            <div class="feature">
+                <h3>🎯 Expertise Gaming</h3>
+                <p>Conseil spécialisé pour vos besoins spécifiques</p>
+            </div>
+            <div class="feature">
+                <h3>💪 Support Professionnel</h3>
+                <p>Équipe dévouée à votre satisfaction totale</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogue" class="catalogue">
+        <div class="container">
+            <h1>Notre Catalogue</h1>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-category="tous">Tous</button>
+                <button class="filter-btn" data-category="gpu">Cartes Graphiques</button>
+                <button class="filter-btn" data-category="motherboard">Cartes Mères</button>
+                <button class="filter-btn" data-category="keyboard">Claviers</button>
+                <button class="filter-btn" data-category="mouse">Souris</button>
+                <button class="filter-btn" data-category="cpu">Processeurs</button>
+                <button class="filter-btn" data-category="ram">Mémoire RAM</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront chargés ici -->
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe" class="team">
+        <div class="container">
+            <h1>Notre Équipe</h1>
+            <p class="section-subtitle">Découvrez nos collaborateurs experts</p>
+
+            <div class="team-grid" id="teamGrid">
+                <!-- Les membres seront chargés ici -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Nous Contacter</h2>
+            <p>📧 Email: info@techgamingpro.com</p>
+            <p>📞 Téléphone: +33 1 XX XX XX XX</p>
+            <p>📍 Adresse: Votre ville, France</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 TechGaming Pro. Tous droits réservés. | Thème Bleu Turquoise 🌊</p>
+    </footer>
+
+    <script src="catalogue.js"></script>
+    <script src="equipe.js"></script>
+</body>
+</html>
